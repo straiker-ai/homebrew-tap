@@ -1,9 +1,9 @@
 class Ascend < Formula
   desc "AI red-team agent that tests AI apps and agents"
   homepage "https://docs.straiker.ai"
-  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.27.tgz"
-  version "0.1.0-beta.27"
-  sha256 "f8b7243d999bd7431662e44e2eb806dc1d85a79e6b3c32c58e178685347efb9c"
+  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.33.tgz"
+  version "0.1.0-beta.33"
+  sha256 "6bef5aca7166af4c9f0ee43b15de353916fd1918efca1e766c64b264f16bc3c8"
   license :cannot_represent
 
   depends_on :macos
