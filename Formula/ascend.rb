@@ -1,29 +1,44 @@
 class Ascend < Formula
   desc "AI red-team agent that tests AI apps and agents"
   homepage "https://docs.straiker.ai"
-  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.40.tgz"
-  version "0.1.0-beta.40"
-  sha256 "794dfd4c9e1c79eb177fcb796d137b0e4bb1403f2eb9d340eccbe703f54b4c94"
+  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.41.tgz"
+  version "0.1.0-beta.41"
+  sha256 "f2f078395073389462609be8d9e0d126b2e64d8f0b5b23cffbf1740be64e7830"
   license :cannot_represent
 
   depends_on :macos
-  depends_on "node"
 
   on_arm do
+    depends_on "node"
+
     resource "platform" do
-      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-arm64/-/ascend-darwin-arm64-0.1.0-beta.40.tgz"
-      sha256 "6b843a3ed0198aedb0ff410e6a726e0cc9ab690dcaf63dc829384b07fb5e1ef1"
+      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-arm64/-/ascend-darwin-arm64-0.1.0-beta.41.tgz"
+      sha256 "6148440f23714a9c0e5840d3f580e5314ddac251cbaa897136ec244e73f97c8f"
     end
   end
 
   on_intel do
+    # Homebrew has no ready-made node for an Intel Mac and builds it from source for hours, so
+    # Node.js's own build is fetched here, at the sha256 nodejs.org publishes for it.
+    resource "node" do
+      url "https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-x64.tar.gz"
+      sha256 "fea7684ed898b204119a840a8283e7062eb61c5a185c1965996d2ebfc36ef666"
+    end
+
     resource "platform" do
-      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-x64/-/ascend-darwin-x64-0.1.0-beta.40.tgz"
-      sha256 "888edcb27213138c2766c98957e2412c7cd2c9ea0f6ae703ca89849c4e013434"
+      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-x64/-/ascend-darwin-x64-0.1.0-beta.41.tgz"
+      sha256 "15b64e1d6906fc961951895cee6db542e47ef9d190ec75e53301384f0ef429d9"
     end
   end
 
   def install
+    env = { ASCEND_PACKAGE_MANAGER: "brew" }
+    if Hardware::CPU.intel?
+      # This formula's own Node.js: npm installs the wrapper with it, and the launcher runs on it.
+      resource("node").stage { (libexec/"node").install "bin", "lib" }
+      ENV.prepend_path "PATH", libexec/"node/bin"
+      env[:PATH] = "#{libexec}/node/bin:$PATH"
+    end
     # The wrapper finds this Mac's release files in its platform package. Homebrew fetches that
     # package itself, at the sha256 the release recorded, and puts it beside the wrapper: npm skips
     # an optional dependency younger than Homebrew's minimum release age (a day after each release).
@@ -32,7 +47,7 @@ class Ascend < Formula
     resource("platform").stage do
       (libexec/"lib/node_modules/@straiker-ai/ascend-#{platform}").install Dir["*"]
     end
-    (bin/"ascend").write_env_script libexec/"bin/ascend", ASCEND_PACKAGE_MANAGER: "brew"
+    (bin/"ascend").write_env_script libexec/"bin/ascend", env
   end
 
   def caveats
