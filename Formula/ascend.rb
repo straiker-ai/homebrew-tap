@@ -1,9 +1,9 @@
 class Ascend < Formula
   desc "AI red-team agent that tests AI apps and agents"
   homepage "https://docs.straiker.ai"
-  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.65.tgz"
-  version "0.1.0-beta.65"
-  sha256 "aa6a26ce19624491f821228f72ec67201df96dd7dcd71038aeb77cd18631a30a"
+  url "https://registry.npmjs.org/@straiker-ai/ascend/-/ascend-0.1.0-beta.67.tgz"
+  version "0.1.0-beta.67"
+  sha256 "21ebb21a72cc1767d149d01140a9b9942c29238b4f3d2e674703604374eaf69d"
   license :cannot_represent
 
   depends_on :macos
@@ -12,8 +12,8 @@ class Ascend < Formula
     depends_on "node"
 
     resource "platform" do
-      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-arm64/-/ascend-darwin-arm64-0.1.0-beta.65.tgz"
-      sha256 "cc8a91801a450875655874f779fa1266730ead38b928ceb3d73415e27717f23f"
+      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-arm64/-/ascend-darwin-arm64-0.1.0-beta.67.tgz"
+      sha256 "2b739da773f409ced7a5de94556b71ad137688551b7bc1187c76cf6d52da3d9f"
     end
   end
 
@@ -26,8 +26,8 @@ class Ascend < Formula
     end
 
     resource "platform" do
-      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-x64/-/ascend-darwin-x64-0.1.0-beta.65.tgz"
-      sha256 "6baabf5af55cb447d5f1288b1c366c7c5b874399257c62cd5474a38df345ac62"
+      url "https://registry.npmjs.org/@straiker-ai/ascend-darwin-x64/-/ascend-darwin-x64-0.1.0-beta.67.tgz"
+      sha256 "293adc0d3b362545583b8588a2159a0c3687020464b628b3090373bfeccdac85"
     end
   end
 
